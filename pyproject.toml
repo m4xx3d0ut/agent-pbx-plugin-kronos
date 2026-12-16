@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-pbx-cron-scheduler"
+version = "0.2.0"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.entry-points."agent_pbx.agent_plugins.v1"]
+"agent-pbx.cron-scheduler" = "pbx_cron_scheduler:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pbx_cron_scheduler = ["agent-pbx-plugin.json"]

@@ -1,0 +1,49 @@
+{
+  "api_version": "agent-pbx.agent-plugin/v1",
+  "plugin_id": "agent-pbx.cron-scheduler",
+  "display": {
+    "name": "Kronos",
+    "badge": "KRONOS",
+    "accent": "#9C5A28"
+  },
+  "requested_capabilities": [],
+  "config_schema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "managed_agent": {
+    "api_version": "agent-pbx.managed-plugin-agent/v1",
+    "namespace": "kronos",
+    "workspace_kind": "owner-local",
+    "capabilities": [
+      "schedule",
+      "scoped_messaging"
+    ],
+    "commands": [
+      {
+        "name": "show",
+        "view": "schedule",
+        "description": "Open the Kronos schedule and pending decisions"
+      },
+      {
+        "name": "history",
+        "view": "history",
+        "description": "Review schedule runs and delivery evidence"
+      }
+    ]
+  },
+  "help": {
+    "summary": "Kronos creates and monitors one-time and recurring schedules for managed agents. It tracks ordered steps, run receipts and approved conditional handoffs.",
+    "examples": [
+      {
+        "prompt": "Draft a one-time checkpoint review for Operator 0 tomorrow at 15:00 UTC.",
+        "description": "Review the intended recipient and time before enabling the schedule."
+      },
+      {
+        "prompt": "Every Monday at 15:00 UTC, check the site and hand off to Rosie if an update is needed.",
+        "description": "Review the occurrence, completion condition and messaging scope before enabling the workflow."
+      }
+    ]
+  }
+}
